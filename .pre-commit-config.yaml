@@ -43,7 +43,7 @@ repos:
       - id: shfmt
 
   - repo: https://github.com/koalaman/shellcheck-precommit
-    rev: v0.11.0
+    rev: v0.12.0
     hooks:
       # No --severity override: the default surfaces info-level findings too.
       # Suppress individual checks at the site with `# shellcheck disable=`, or
