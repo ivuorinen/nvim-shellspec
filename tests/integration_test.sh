@@ -282,6 +282,8 @@ rm -f "$TEST_FILE" "$EXPECTED_FILE"
 # Asserts the report has no ERROR lines, not merely that it printed something:
 # vim.health.report_start was removed from Neovim, and a check that only looked
 # for the plugin name would still have passed on the resulting traceback.
+# :checkhealth is asynchronous since Neovim 0.13 and returns with the report
+# still empty; every version sets the filetype last, so that marks completion.
 print_test "Health check functionality"
 HEALTH_FILE=$(mktemp -t "shellspec_health_XXXXXX.txt")
 TMPFILES+=("${HEALTH_FILE}")
@@ -289,6 +291,7 @@ timeout 10 nvim --headless -u NONE \
   -c "set rtp+=$PROJECT_ROOT" \
   -c "source plugin/shellspec.vim" \
   -c "checkhealth shellspec" \
+  -c "lua vim.wait(5000, function() return vim.bo.filetype == 'checkhealth' end)" \
   -c "write! $HEALTH_FILE" \
   -c "quit" </dev/null >/dev/null 2>&1 || true
 
